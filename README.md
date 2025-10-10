@@ -35,7 +35,7 @@ using Gradle, specify the dependency in your `build.gradle` file.
 
 ```groovy
 dependencies {
-  implementation group: "com.evva.xesar", name: "abrevva-sdk-android", version: "4.0.0"
+  implementation "com.evva.xesar:abrevva-sdk-android:4.+"
 }
 ```
 
@@ -45,16 +45,16 @@ dependencies {
 
 ```groovy
 dependencies {
-  implementation group: "com.evva.xesar", name: "abrevva-sdk-android", version: "3.2.3"
+  implementation "com.evva.xesar:abrevva-sdk-android:3.+"
 }
 ```
 
 ## Permissions
 
-In your app's Manifest file add any needed install-time permissions:
+In your app's Manifest add the following install-time permissions to scan and connect to bluetooth components:
 
 ```xml
-<!-- Scan and connect to BLE components -->
+
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
                  android:usesPermissionFlags="neverForLocation"
@@ -67,9 +67,16 @@ In your app's Manifest file add any needed install-time permissions:
                  android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 <uses-permission android:maxSdkVersion="30"
                  android:name="android.permission.ACCESS_FINE_LOCATION"/>
+```
 
-<!-- Use coding station to write media -->
-<uses-permission android:name="android.permission.NFC" />
+## Caveats
+
+In your app-level `build.gradle` you might want to exclude META-INF files to avoid gradle build errors:
+
+```groovy
+packagingOptions {
+  resources.excludes.add("META-INF/*")
+}
 ```
 
 ## Examples
