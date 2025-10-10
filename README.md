@@ -23,6 +23,13 @@ scanning and connecting via BLE.
 - Disengage scanned EVVA components
 - Read / Write data via BLE
 
+## Requirements
+
+| Platform | Version | API | Kotlin | Status       |
+|----------|---------|-----|--------|--------------|
+| Android  | 11+     | 30+ | 2.x    | Fully Tested |
+| Android  | 10+     | 29+ | 1.9.x  | Fully Tested |
+
 ## Installation
 
 [Gradle](https://gradle.org/) is a build automation tool for multi-language software development. For usage and
