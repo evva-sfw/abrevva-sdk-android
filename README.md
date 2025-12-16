@@ -203,23 +203,26 @@ fun signalizeDevice(device: BleDevice) {
 For the component disengage you have to provide access credentials to the EVVA component. Those are generally acquired
 in the form of access media metadata from the Xesar software.
 
+> Note: Since 4.1.0 the `mobileID` string can be passed as is, without sha256 hashing the
+> input first.
+
 ```kotlin
 fun disengageDevice(device: BleDevice) {
-  val mobileId = ""           // sha256-hashed hex-encoded version of `xsMobileId` found in blob data.
-  val mobileDeviceKey = ""    // mobile device key string from `xsMOBDK` found in blob data.
-  val mobileGroupId = ""      // mobile group id string from `xsMOBGID` found in blob data.
-  val mediumAccessData = ""   // access data string from `mediumDataFrame` found in blob data.
-  val isPermanentRelease = false
+  val mobileId = ""               // `xsMobileId` string from medium blob data
+  val mobileDeviceKey = ""        // `xsMOBDK` string from medium blob data
+  val mobileGroupId = ""          // `xsMOBGID` string from medium blob data
+  val mediumAccessData = ""       // `mediumDataFrame` string from medium blob data
+  val isPermanentRelease = false  // office mode flag
 
-  bleManager.disengage(
+  bleManager.disengageWithXvnResponse(
     device, // scanned EVVA component
     mobileId,
     mobileDeviceKey,
     mobileGroupId,
     mediumAccessData,
     isPermanentRelease,
-  ) { status ->
-    println("Disengage: status=$status")
+  ) { status, xvnData ->
+    println("status=$status xvnData=$xvnData")
   }
 }
 ```
