@@ -1,7 +1,7 @@
 ## [6.0.0](https://evva.ghe.com/SFW/abrevva-sdk-android/compare/5.0.1...6.0.0) - 2026-12-16
 
 ### BREAKING CHANGE
-- Fix in the underlying status codes of `DisengageStatusType`. The statuses `AUTHORIZED_PERMANENT_ENGAGE` and `AUTHORIZED_PERMANENT_DISENGAGE` are not **flipped**. Please expect to get either now in the opposite order.
+- Fix in the underlying status codes of `DisengageStatusType`. The statuses `AUTHORIZED_PERMANENT_ENGAGE` and `AUTHORIZED_PERMANENT_DISENGAGE` are now **flipped**. Please expect to get either now in the opposite order.
 
 ### 🚀 Continuous Integration
 
